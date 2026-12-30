@@ -1,0 +1,21 @@
+{
+  "name": "Ashutosh Garg — Software Engineer at Google Cloud",
+  "short_name": "Ashutosh Garg",
+  "description": "Personal website, engineering projects, published research, and writing of Ashutosh Garg.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07090F",
+  "theme_color": "#07090F",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "128x128",
+      "type": "image/png"
+    },
+    {
+      "src": "/logo.png",
+      "sizes": "256x256",
+      "type": "image/png"
+    }
+  ]
+}

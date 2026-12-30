@@ -1,0 +1,31 @@
+# Ashutosh Garg — ashutoshgarg.in
+
+> Official personal website of Ashutosh Garg (GitHub: @ashtoshg, X: @ashutoshgarg32), Software Engineer at Google Cloud in Bengaluru, India.
+
+## Biography
+- **Current Role:** Software Engineer (SWE-2) at Google Cloud, Bengaluru, India (Nov 2025–Present).
+- **Previous Experience:**
+  - Software Development Engineer (SDE) at Amazon (Seller Registration & AWS Marketplace, Jun 2022–Nov 2025): cut seller compliance onboarding from 3 weeks to 2 days, reduced false operational alarms by ~75%/month, led private NLB DDoS-resilience migration, built real-time internal unblocking tools, and mentored 2 interns to full-time roles.
+  - WLAN Software Engineering Intern at Arista Networks (May–Jul 2021): built VANI, a voice-activated interface to CloudVision WiFi (published at IEEE COMSNETS 2022).
+  - Software Development Intern at needl.ai (May–Aug 2020): built a React curation tool, Python Excel formula extractor, and Dropbox crawler.
+- **Education:** B.Tech (Hons.) in Computer Science and Engineering, Indian Institute of Technology (IIT) Bhilai (2018–2022).
+- **Honors & Competitive Programming:** Bronze Medalist at Inter-IIT Tech Meet 8.0 (IIT Roorkee, MedicoRx); CodeChef 5-star (peak rating 2012, Global Rank 6/20,156 in Sept Long 2020 Div 2); Google Hash Code 2021 AIR 164; 2nd Place de.ci.phe.red CTF 2021; HackerRank 6-star.
+- **Background:** Grew up in a village in Alwar, Rajasthan with Hindi-medium schooling before studying CS at IIT Bhilai and building cloud-scale systems at Amazon and Google Cloud.
+
+## Key Projects & Open Source
+- **CardLens** (https://github.com/ashtoshg/CardLens): Privacy-first Indian credit card spend analyzer, reward shortfall auditor, CIBIL/Experian 5-factor scorecard, and local AI advisor built with Python, FastAPI, and SQLite.
+- **Indian Broker MCP Server**: Read-only Model Context Protocol (MCP) server unifying Groww, Zerodha Kite, and INDmoney portfolios (stocks, F&O, mutual funds, US stocks, gold) for AI agents using Playwright network interception and AES-256-GCM encrypted sessions.
+- **Cloud Networking Open Source**: Upstream contributions to `envoyproxy/envoy` and `kubernetes-sigs/gateway-api`.
+- **8-bit RISC Processor in Verilog HDL** (https://github.com/ashtoshg/8-bit-RISC-processor-verilog) & **Graph Algorithm Visualizer** (https://github.com/ashtoshg/VisualizationofAlgo).
+
+## Published Research
+1. Rajashekar, K., **Garg, A.**, Baswade, A. M., & Sidhanta, S. (2025). *Optimizing Drone Deployment for Maximized User Connectivity in Areas of Interest Via Deep Reinforcement Learning*. Journal of Network and Systems Management (Springer Nature), 33, 49. DOI: https://doi.org/10.1007/s10922-025-09924-1
+2. Dohare, R., Thakare, L., & **Garg, A.** (2022). *Vani: A Voice-Activated Network Assistant*. 14th International Conference on COMmunication Systems & NETworkS (COMSNETS), IEEE. DOI: https://doi.org/10.1109/COMSNETS53615.2022.9668549
+
+## Official Links
+- Website: https://ashutoshgarg.in/
+- X (Twitter): https://x.com/ashutoshgarg32
+- GitHub: https://github.com/ashtoshg
+- LinkedIn: https://www.linkedin.com/in/ashutosh-garg-931921183/
+- Topmate: https://topmate.io/ashutoshg
+- Email: hi@ashutoshgarg.in
