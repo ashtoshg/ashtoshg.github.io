@@ -132,7 +132,7 @@
     .hud-pill {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       padding: 7px 13px;
       border-radius: 999px;
       background: var(--panel);
@@ -142,6 +142,7 @@
       font-family: var(--mono);
       font-size: 0.82rem;
       color: var(--text);
+      white-space: nowrap;
     }
 
     .hud-pill.gold {
@@ -200,21 +201,21 @@
     /* Live Scoreboard Bar (only while playing Arcade) */
     .arcade-hud {
       position: fixed;
-      top: 60px;
+      top: 58px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 18;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
+      justify-content: center;
+      gap: 8px;
+      max-width: calc(100vw - 20px);
       pointer-events: none;
-      transition: opacity 0.25s ease, transform 0.25s ease;
     }
 
     .arcade-hud.hidden {
-      opacity: 0;
-      transform: translate(-50%, -10px);
-      pointer-events: none;
+      display: none;
     }
 
     /* Live Fortune Toast */
@@ -960,8 +961,8 @@
 
       function goldenBand() {
         return {
-          top: H * 0.16,
-          bottom: H * 0.44,
+          top: Math.max(122, H * 0.19),
+          bottom: H * 0.46,
         };
       }
 
