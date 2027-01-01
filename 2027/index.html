@@ -1,0 +1,1937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Skyline 2027 — Happy New Year Fireworks Game | Ashutosh Garg</title>
+  <meta name="description" content="Celebrate 2027 with Skyline 2027 — a midnight fireworks arcade game and wish lantern sky built by Ashutosh Garg. Chain combos, unlock 2027 fortunes, and challenge your friends!" />
+  <meta name="author" content="Ashutosh Garg" />
+  <meta name="theme-color" content="#050814" />
+  <link rel="canonical" href="https://ashutoshgarg.in/2027/" />
+  <link rel="icon" type="image/png" href="/favicon.png?v=3" />
+  <link rel="apple-touch-icon" href="/favicon.png?v=3" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Ashutosh Garg" />
+  <meta property="og:url" content="https://ashutoshgarg.in/2027/" />
+  <meta property="og:title" content="Skyline 2027 — Midnight Fireworks Arcade" />
+  <meta property="og:description" content="Burst 2027 rockets in the Golden Zone, catch Wish Lanterns, trigger 2027 Fever, and beat your friends' high score!" />
+  <meta property="og:image" content="https://ashutoshgarg.in/portrait.jpg" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@ashutoshgarg32" />
+  <meta name="twitter:creator" content="@ashutoshgarg32" />
+  <meta name="twitter:title" content="Skyline 2027 — Happy New Year Fireworks Game" />
+  <meta name="twitter:description" content="60 seconds of midnight fireworks, wish lanterns & 2027 Fever. Can you beat the skyline record?" />
+  <meta name="twitter:image" content="https://ashutoshgarg.in/portrait.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #050814;
+      --panel: rgba(10, 15, 32, 0.80);
+      --panel-strong: rgba(9, 13, 28, 0.92);
+      --border: rgba(255, 255, 255, 0.12);
+      --border-gold: rgba(251, 191, 36, 0.45);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --gold: #fbbf24;
+      --gold-soft: #fde68a;
+      --cyan: #38bdf8;
+      --emerald: #34d399;
+      --rose: #fb7185;
+      --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --serif: 'Instrument Serif', Georgia, serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      touch-action: none;
+    }
+
+    #sky-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+    }
+
+    /* Top HUD Bar */
+    .hud-top {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: max(12px, env(safe-area-inset-top)) 16px 10px;
+      pointer-events: none;
+    }
+
+    .hud-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: auto;
+      flex-wrap: wrap;
+    }
+
+    .brand-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .brand-back:hover {
+      border-color: var(--border-gold);
+      transform: translateY(-1px);
+    }
+
+    .brand-back img {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+    }
+
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      color: var(--text);
+    }
+
+    .hud-pill.gold {
+      border-color: var(--border-gold);
+      color: var(--gold-soft);
+    }
+
+    .hud-pill.fever {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.28), rgba(244, 63, 94, 0.28));
+      border-color: rgba(251, 191, 36, 0.85);
+      color: #fffbeb;
+      box-shadow: 0 0 22px rgba(251, 191, 36, 0.35);
+      animation: pulseGlow 0.9s ease-in-out infinite alternate;
+    }
+
+    .hud-pill.danger {
+      border-color: rgba(251, 113, 133, 0.8);
+      color: #ffe4e6;
+      animation: pulseGlow 0.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulseGlow {
+      from { transform: scale(1); }
+      to { transform: scale(1.04); }
+    }
+
+    .hud-label {
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-gold);
+      transform: translateY(-1px);
+    }
+
+    /* Live Scoreboard Bar (only while playing Arcade) */
+    .arcade-hud {
+      position: fixed;
+      top: 60px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 18;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .arcade-hud.hidden {
+      opacity: 0;
+      transform: translate(-50%, -10px);
+      pointer-events: none;
+    }
+
+    /* Live Fortune Toast */
+    .fortune-toast {
+      position: fixed;
+      bottom: max(26px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translate(-50%, 16px);
+      z-index: 22;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid var(--border-gold);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: var(--gold-soft);
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      max-width: calc(100vw - 28px);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .fortune-toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* Sandbox Wish Dock */
+    .sandbox-dock {
+      position: fixed;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 25;
+      width: min(560px, calc(100vw - 24px));
+      padding: 10px;
+      border-radius: 18px;
+      background: var(--panel-strong);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sandbox-dock.hidden { display: none; }
+
+    .sandbox-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .wish-input {
+      flex: 1;
+      min-width: 0;
+      padding: 9px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 0.88rem;
+      outline: none;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .wish-input:focus {
+      border-color: var(--gold);
+    }
+
+    .shape-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .shape-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .chip-btn {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip-btn.active,
+    .chip-btn:hover {
+      border-color: var(--border-gold);
+      color: var(--gold-soft);
+      background: rgba(251, 191, 36, 0.14);
+    }
+
+    /* Center Modal Cards (Start / End) */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at 50% 35%, rgba(15, 23, 42, 0.35), rgba(3, 6, 16, 0.76));
+      transition: opacity 0.25s ease;
+    }
+
+    .overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .card {
+      width: min(460px, 100%);
+      max-height: calc(100vh - 36px);
+      overflow-y: auto;
+      padding: 28px 26px 24px;
+      border-radius: 24px;
+      background: var(--panel-strong);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(251, 191, 36, 0.1) inset;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-soft);
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 14px;
+    }
+
+    .challenge-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(251, 191, 36, 0.16));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #e0f2fe;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .challenge-banner.hidden { display: none; }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.85rem, 6vw, 2.45rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+    }
+
+    .serif-accent {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--gold-soft);
+    }
+
+    .subtitle {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin: 0 0 20px;
+      text-align: left;
+    }
+
+    .rule-item {
+      padding: 10px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.76rem;
+      line-height: 1.38;
+      color: #cbd5e1;
+    }
+
+    .rule-item .ri-icon {
+      font-size: 1.15rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .rule-item strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 2px;
+      font-size: 0.78rem;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.14s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .btn:active { transform: translateY(0); }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      color: #0b1020;
+      border-color: transparent;
+      box-shadow: 0 10px 26px rgba(245, 158, 11, 0.32);
+    }
+
+    .btn-gold:hover {
+      background: linear-gradient(135deg, #fcd34d, #fbbf24);
+      border-color: transparent;
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      border-radius: 11px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin: 14px 0 16px;
+    }
+
+    .stat-box {
+      padding: 11px 8px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .stat-val {
+      font-family: var(--mono);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--gold-soft);
+    }
+
+    .stat-lbl {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .fortune-card {
+      padding: 13px 15px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.11), rgba(56, 189, 248, 0.08));
+      border: 1px solid var(--border-gold);
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    .fortune-card small {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .fortune-card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: #fffbeb;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    .footer-credit {
+      margin-top: 16px;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .footer-credit a {
+      color: var(--gold-soft);
+      text-decoration: none;
+    }
+
+    .footer-credit a:hover { text-decoration: underline; }
+
+    @media (max-width: 520px) {
+      .hud-top { padding: max(10px, env(safe-area-inset-top)) 10px 8px; }
+      .brand-back span { display: none; }
+      .arcade-hud { top: 56px; gap: 6px; }
+      .hud-pill { padding: 6px 10px; font-size: 0.76rem; }
+      .card { padding: 22px 18px 20px; border-radius: 20px; }
+      .rules-grid { grid-template-columns: 1fr; }
+      .rule-item { display: flex; align-items: center; gap: 10px; padding: 9px 11px; }
+      .rule-item .ri-icon { margin-bottom: 0; font-size: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="sky-canvas" aria-label="Skyline 2027 Interactive Fireworks Canvas"></canvas>
+
+  <!-- Top Navigation & Controls -->
+  <header class="hud-top">
+    <div class="hud-group">
+      <a class="brand-back" href="/" title="Back to ashutoshgarg.in">
+        <img src="/logo.png" alt="AG" />
+        <span>← ashutoshgarg.in</span>
+      </a>
+      <span class="hud-pill gold" id="hud-best">BEST <strong id="best-score-val">0</strong></span>
+    </div>
+    <div class="hud-group">
+      <button type="button" class="hud-pill" id="btn-mode-switch" style="cursor:pointer;" title="Switch between Arcade & Free Sky">✨ Free Sky</button>
+      <button type="button" class="icon-btn" id="btn-sound" aria-label="Toggle sound" title="Toggle Sound">🔊</button>
+    </div>
+  </header>
+
+  <!-- Live Arcade Scoreboard -->
+  <div class="arcade-hud hidden" id="arcade-hud">
+    <div class="hud-pill" id="pill-score"><span class="hud-label">Score</span> <strong id="score-val">0</strong></div>
+    <div class="hud-pill gold" id="pill-combo"><strong id="combo-val">×1</strong></div>
+    <div class="hud-pill" id="pill-timer"><span class="hud-label">Time</span> <strong id="timer-val">60s</strong></div>
+    <div class="hud-pill hidden" id="pill-challenge" style="display:none;"></div>
+  </div>
+
+  <!-- Live Fortune Toast -->
+  <div class="fortune-toast" id="fortune-toast" role="status" aria-live="polite"></div>
+
+  <!-- Free Sky Wish Dock -->
+  <div class="sandbox-dock hidden" id="sandbox-dock">
+    <div class="shape-pills">
+      <div class="shape-group" id="shape-buttons">
+        <button type="button" class="chip-btn active" data-shape="burst">🎆 Classic</button>
+        <button type="button" class="chip-btn" data-shape="2027">✨ 2027</button>
+        <button type="button" class="chip-btn" data-shape="star">⭐ Star</button>
+        <button type="button" class="chip-btn" data-shape="heart">💖 Heart</button>
+      </div>
+      <button type="button" class="chip-btn" id="btn-back-arcade" style="color:#fde68a;border-color:rgba(251,191,36,0.45);">🎮 Play 60s Arcade</button>
+    </div>
+    <form class="sandbox-row" id="wish-form">
+      <input type="text" class="wish-input" id="wish-input" maxlength="42" placeholder="Write a 2027 wish and release a sky lantern..." />
+      <button type="submit" class="btn btn-gold btn-sm">🏮 Release</button>
+    </form>
+  </div>
+
+  <!-- Start Screen -->
+  <div class="overlay" id="start-overlay">
+    <div class="card">
+      <div class="eyebrow">🎆 HAPPY NEW YEAR 2027</div>
+      <div class="challenge-banner hidden" id="start-challenge-banner">🏆 Challenge: Beat <span id="challenge-target">0</span> pts!</div>
+      <h1>Skyline <span class="serif-accent">2027</span></h1>
+      <p class="subtitle">
+        Light up the midnight sky. Tap rising rockets inside the glowing <strong>Golden Zone</strong> to chain combos, trigger <strong>2027 Fever</strong>, and catch lucky Wish Lanterns.
+      </p>
+
+      <div class="rules-grid">
+        <div class="rule-item">
+          <span class="ri-icon">🚀</span>
+          <div>
+            <strong>Golden Zone</strong>
+            Tap rockets in the gold band for <b>PERFECT ×2</b> bursts.
+          </div>
+        </div>
+        <div class="rule-item">
+          <span class="ri-icon">🏮</span>
+          <div>
+            <strong>Wish Lanterns</strong>
+            Catch lanterns for <b>+300 pts</b>, <b>+3s</b> &amp; a 2027 fortune.
+          </div>
+        </div>
+        <div class="rule-item">
+          <span class="ri-icon">⛈️</span>
+          <div>
+            <strong>Dodge Duds</strong>
+            Avoid dark storm orbs or they break your combo streak.
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-gold" id="btn-start-arcade" style="flex:1;min-width:170px;">🎆 Play 60s Arcade</button>
+        <button type="button" class="btn" id="btn-start-sandbox">🏮 Free Sky &amp; Wishes</button>
+      </div>
+
+      <div class="footer-credit">
+        Tap / swipe on mobile or click on desktop · Built by <a href="/">Ashutosh Garg</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Over / Result Screen -->
+  <div class="overlay hidden" id="result-overlay">
+    <div class="card">
+      <div class="eyebrow" id="res-rank-badge">✨ SKYLINE ARCHITECT 2027</div>
+      <h1 id="res-title">Happy <span class="serif-accent">2027!</span></h1>
+      <p class="subtitle" id="res-subtitle">You lit up the midnight skyline.</p>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-val" id="res-score">0</div>
+          <div class="stat-lbl">Score</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="res-combo">×1</div>
+          <div class="stat-lbl">Max Combo</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="res-perfect">0</div>
+          <div class="stat-lbl">Perfects</div>
+        </div>
+      </div>
+
+      <div class="fortune-card">
+        <small>🏮 Your 2027 Fortune</small>
+        <p id="res-fortune">May 2027 bring calm mornings, bold shipping, and unforgettable trips.</p>
+      </div>
+
+      <div class="btn-row" style="margin-bottom:10px;">
+        <button type="button" class="btn btn-gold" id="btn-play-again" style="flex:1;">↻ Play Again</button>
+        <button type="button" class="btn" id="btn-copy-share">📋 Challenge Friend</button>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-sm" id="btn-share-x" href="#" target="_blank" rel="noopener noreferrer">𝕏 Share Score</a>
+        <button type="button" class="btn btn-sm" id="btn-res-sandbox">🏮 Release a Wish</button>
+        <a class="btn btn-sm" href="/">← Portfolio</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById('sky-canvas');
+      const ctx = canvas.getContext('2d', { alpha: false });
+
+      // Elements
+      const startOverlay = document.getElementById('start-overlay');
+      const resultOverlay = document.getElementById('result-overlay');
+      const arcadeHud = document.getElementById('arcade-hud');
+      const sandboxDock = document.getElementById('sandbox-dock');
+      const fortuneToast = document.getElementById('fortune-toast');
+      const scoreEl = document.getElementById('score-val');
+      const comboEl = document.getElementById('combo-val');
+      const timerEl = document.getElementById('timer-val');
+      const bestEl = document.getElementById('best-score-val');
+      const pillCombo = document.getElementById('pill-combo');
+      const pillTimer = document.getElementById('pill-timer');
+      const pillChallenge = document.getElementById('pill-challenge');
+      const btnModeSwitch = document.getElementById('btn-mode-switch');
+      const btnSound = document.getElementById('btn-sound');
+
+      // Challenge target from URL (?beat=4500)
+      const params = new URLSearchParams(window.location.search);
+      const challengeTarget = Math.max(0, Math.min(999999, parseInt(params.get('beat') || '0', 10) || 0));
+      if (challengeTarget > 0) {
+        document.getElementById('challenge-target').textContent = challengeTarget.toLocaleString();
+        document.getElementById('start-challenge-banner').classList.remove('hidden');
+      }
+
+      // Curated 2027 Fortunes
+      const FORTUNES = [
+        'Ship something people still talk about in December 2027.',
+        'Zero Friday production incidents & green CI all year.',
+        'A surprise trip in 2027 becomes your favorite memory.',
+        '10× clarity, deep focus, and unhurried mornings.',
+        'Your boldest side project finds its first 1,000 fans.',
+        'New passport stamps, good coffee, and great company.',
+        'Every risky bet you take with craft pays off in 2027.',
+        'More laughter, stronger health, and effortless momentum.',
+        'A random conversation in 2027 opens an unexpected door.',
+        'Calm mind, sharp code, and zero missed flight upgrades.',
+        '2027 rewards the quiet consistency you built last year.',
+        'Big wins, warm evenings, and zero burnout all year.'
+      ];
+
+      const PALETTES = [
+        ['#fbbf24', '#fef08a', '#f59e0b'], // Gold
+        ['#38bdf8', '#bae6fd', '#6366f1'], // Electric Cyan-Indigo
+        ['#fb7185', '#fecdd3', '#f43f5e'], // Rose Coral
+        ['#34d399', '#a7f3d0', '#10b981'], // Emerald Mint
+        ['#c084fc', '#e9d5ff', '#a855f7'], // Neon Violet
+        ['#fb923c', '#fed7aa', '#facc15'], // Sunset Amber
+      ];
+
+      // 5x5 bitmap for crisp "2027" sky firework
+      const GLYPHS_2027 = {
+        '2': ['1111', '0001', '1111', '1000', '1111'],
+        '0': ['1111', '1001', '1001', '1001', '1111'],
+        '7': ['1111', '0001', '0010', '0100', '0100'],
+      };
+
+      // --- Synthesized Web Audio Engine (Zero external assets) ---
+      let audioCtx = null;
+      let soundOn = true;
+      const PENTATONIC = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66, 1318.51];
+
+      function ensureAudio() {
+        if (!soundOn) return null;
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playBurstSound(combo = 1, isMega = false) {
+        const ac = ensureAudio();
+        if (!ac) return;
+        const now = ac.currentTime;
+
+        // Low punchy firework thump
+        const osc = ac.createOscillator();
+        const g = ac.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(isMega ? 150 : 120, now);
+        osc.frequency.exponentialRampToValueAtTime(34, now + (isMega ? 0.36 : 0.22));
+        g.gain.setValueAtTime(isMega ? 0.28 : 0.16, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + (isMega ? 0.38 : 0.24));
+        osc.connect(g).connect(ac.destination);
+        osc.start(now);
+        osc.stop(now + (isMega ? 0.4 : 0.25));
+
+        // Sparkle noise crackle
+        const bufLen = Math.floor(ac.sampleRate * (isMega ? 0.38 : 0.22));
+        const buf = ac.createBuffer(1, bufLen, ac.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < bufLen; i++) {
+          const env = Math.pow(1 - i / bufLen, 2.2);
+          data[i] = (Math.random() * 2 - 1) * env * (Math.random() > 0.55 ? 1 : 0.25);
+        }
+        const noise = ac.createBufferSource();
+        noise.buffer = buf;
+        const filt = ac.createBiquadFilter();
+        filt.type = 'bandpass';
+        filt.frequency.value = isMega ? 2400 : 1900;
+        const ng = ac.createGain();
+        ng.gain.setValueAtTime(isMega ? 0.2 : 0.12, now);
+        ng.gain.exponentialRampToValueAtTime(0.001, now + (isMega ? 0.38 : 0.22));
+        noise.connect(filt).connect(ng).connect(ac.destination);
+        noise.start(now);
+
+        // Musical pentatonic chime rising with combo
+        const note = PENTATONIC[Math.min(PENTATONIC.length - 1, Math.max(0, combo - 1))];
+        const chime = ac.createOscillator();
+        const cg = ac.createGain();
+        chime.type = 'triangle';
+        chime.frequency.setValueAtTime(note, now);
+        cg.gain.setValueAtTime(0.08, now);
+        cg.gain.exponentialRampToValueAtTime(0.0008, now + 0.32);
+        chime.connect(cg).connect(ac.destination);
+        chime.start(now);
+        chime.stop(now + 0.34);
+      }
+
+      function playLanternChime() {
+        const ac = ensureAudio();
+        if (!ac) return;
+        const now = ac.currentTime;
+        [659.25, 880.0, 1318.51].forEach((freq, idx) => {
+          const osc = ac.createOscillator();
+          const g = ac.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.06);
+          g.gain.setValueAtTime(0.09, now + idx * 0.06);
+          g.gain.exponentialRampToValueAtTime(0.0008, now + idx * 0.06 + 0.55);
+          osc.connect(g).connect(ac.destination);
+          osc.start(now + idx * 0.06);
+          osc.stop(now + idx * 0.06 + 0.58);
+        });
+      }
+
+      function playDudSound() {
+        const ac = ensureAudio();
+        if (!ac) return;
+        const now = ac.currentTime;
+        const osc = ac.createOscillator();
+        const g = ac.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(160, now);
+        osc.frequency.exponentialRampToValueAtTime(55, now + 0.25);
+        g.gain.setValueAtTime(0.12, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+        osc.connect(g).connect(ac.destination);
+        osc.start(now);
+        osc.stop(now + 0.28);
+      }
+
+      // --- Canvas & Skyline Setup ---
+      let W = 0, H = 0, DPR = 1;
+      let stars = [];
+      let buildings = [];
+      let shootingStars = [];
+
+      function buildBackdrop() {
+        stars = [];
+        const starCount = Math.min(140, Math.max(65, Math.floor((W * H) / 9500)));
+        for (let i = 0; i < starCount; i++) {
+          stars.push({
+            x: Math.random() * W,
+            y: Math.random() * (H * 0.78),
+            r: 0.6 + Math.random() * 1.5,
+            phase: Math.random() * Math.PI * 2,
+            speed: 0.7 + Math.random() * 2.1,
+          });
+        }
+
+        // Layered skyline silhouette
+        buildings = [];
+        const horizon = H - 64;
+        let x = -12;
+        while (x < W + 20) {
+          const bw = 26 + Math.random() * 44;
+          const bh = 38 + Math.random() * Math.min(155, H * 0.22);
+          const isPagoda = Math.random() < 0.14;
+          const windows = [];
+          const cols = Math.max(2, Math.floor((bw - 10) / 10));
+          const rows = Math.max(2, Math.floor((bh - 14) / 13));
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              if (Math.random() < 0.42) {
+                windows.push({
+                  rx: 6 + c * 9,
+                  ry: 10 + r * 12,
+                  warm: Math.random() < 0.75,
+                  twinkle: Math.random() * Math.PI * 2,
+                });
+              }
+            }
+          }
+          buildings.push({ x, w: bw, h: bh, y: horizon - bh, isPagoda, windows });
+          x += bw - 2 + Math.random() * 6;
+        }
+      }
+
+      function resize() {
+        DPR = Math.min(window.devicePixelRatio || 1, 2);
+        W = window.innerWidth;
+        H = window.innerHeight;
+        canvas.width = Math.floor(W * DPR);
+        canvas.height = Math.floor(H * DPR);
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+        buildBackdrop();
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      // --- Game State ---
+      const STORAGE_KEY = 'skyline_2027_best_v1';
+      let bestScore = parseInt(localStorage.getItem(STORAGE_KEY) || '0', 10) || 0;
+      bestEl.textContent = bestScore.toLocaleString();
+
+      let mode = 'menu'; // 'menu' | 'arcade' | 'sandbox' | 'result'
+      let sandboxShape = 'burst';
+      let score = 0;
+      let combo = 0;
+      let maxCombo = 1;
+      let perfects = 0;
+      let lanternsCaught = 0;
+      let timeLeft = 60;
+      let feverTimer = 0;
+      let screenShake = 0;
+      let skyFlash = 0;
+      let skyFlashColor = '#fbbf24';
+      let spawnTimer = 0;
+      let ambientTimer = 0;
+      let lastFortune = FORTUNES[0];
+      let challengeBeaten = false;
+      let finaleTriggered = false;
+      let toastTimer = null;
+
+      // Entities
+      let targets = [];     // Interactive rockets, lanterns, storm duds
+      let particles = [];   // Firework sparks
+      let rings = [];       // Shockwave rings
+      let popups = [];      // Floating +150 / PERFECT! text
+      let wishLanterns = []; // Sandbox floating wishes
+
+      function goldenBand() {
+        return {
+          top: H * 0.16,
+          bottom: H * 0.44,
+        };
+      }
+
+      function showFortune(text) {
+        lastFortune = text;
+        fortuneToast.textContent = '🏮 ' + text;
+        fortuneToast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => fortuneToast.classList.remove('show'), 3200);
+      }
+
+      // --- Firework Particle Spawners ---
+      function spawnRing(x, y, color, maxR = 85) {
+        rings.push({ x, y, r: 6, maxR, alpha: 0.9, color });
+      }
+
+      function spawnPopup(x, y, text, color = '#fde68a', big = false) {
+        popups.push({
+          x,
+          y,
+          vy: big ? -48 : -38,
+          text,
+          color,
+          big,
+          life: 1,
+        });
+      }
+
+      function explodeFirework(x, y, palette, shape = 'burst', scale = 1) {
+        const pal = palette || PALETTES[Math.floor(Math.random() * PALETTES.length)];
+        skyFlash = Math.min(0.26, skyFlash + 0.11 * scale);
+        skyFlashColor = pal[0];
+        spawnRing(x, y, pal[0], (shape === '2027' ? 130 : 88) * scale);
+
+        if (shape === '2027') {
+          const text = '2027';
+          const step = Math.max(7, Math.min(11, W / 58)) * scale;
+          const totalW = (text.length * 5 - 1) * step;
+          let ox = x - totalW / 2;
+          const oy = y - 2.5 * step;
+          for (const ch of text) {
+            const g = GLYPHS_2027[ch];
+            for (let r = 0; r < g.length; r++) {
+              for (let c = 0; c < g[r].length; c++) {
+                if (g[r][c] === '1') {
+                  const tx = ox + c * step;
+                  const ty = oy + r * step;
+                  for (let k = 0; k < 2; k++) {
+                    particles.push({
+                      x,
+                      y,
+                      vx: (tx - x) * 2.9 + (Math.random() - 0.5) * 18,
+                      vy: (ty - y) * 2.9 + (Math.random() - 0.5) * 18,
+                      color: k === 0 ? '#fde68a' : '#fbbf24',
+                      r: 2.3 + Math.random() * 1.4,
+                      life: 1.45 + Math.random() * 0.35,
+                      maxLife: 1.8,
+                      drag: 0.93,
+                      gravity: 22,
+                      glitter: true,
+                      trail: [],
+                    });
+                  }
+                }
+              }
+            }
+            ox += 5 * step;
+          }
+          // Halo sparks around 2027
+          for (let i = 0; i < 42; i++) {
+            const a = (Math.PI * 2 * i) / 42;
+            const sp = (150 + Math.random() * 90) * scale;
+            particles.push({
+              x, y,
+              vx: Math.cos(a) * sp,
+              vy: Math.sin(a) * sp,
+              color: pal[i % pal.length],
+              r: 1.8 + Math.random() * 1.6,
+              life: 1.0 + Math.random() * 0.4,
+              maxLife: 1.4,
+              drag: 0.955,
+              gravity: 75,
+              glitter: true,
+              trail: [],
+            });
+          }
+          return;
+        }
+
+        const count = Math.floor((shape === 'heart' || shape === 'star' ? 68 : 64) * scale);
+        for (let i = 0; i < count; i++) {
+          let vx, vy;
+          const t = (Math.PI * 2 * i) / count;
+          if (shape === 'heart') {
+            const hx = 16 * Math.pow(Math.sin(t), 3);
+            const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+            const s = (9.5 + Math.random() * 2.2) * scale;
+            vx = hx * s;
+            vy = hy * s;
+          } else if (shape === 'star') {
+            const rad = i % 2 === 0 ? 1 : 0.44;
+            const sp = (180 * rad + Math.random() * 30) * scale;
+            vx = Math.cos(t) * sp;
+            vy = Math.sin(t) * sp;
+          } else {
+            const a = t + (Math.random() - 0.5) * 0.16;
+            const ringTier = i % 3 === 0 ? 0.55 : 1.0;
+            const sp = (95 + Math.random() * 135) * ringTier * scale;
+            vx = Math.cos(a) * sp;
+            vy = Math.sin(a) * sp;
+          }
+          particles.push({
+            x,
+            y,
+            vx,
+            vy,
+            color: pal[i % pal.length],
+            r: 1.7 + Math.random() * 1.9,
+            life: 0.85 + Math.random() * 0.55,
+            maxLife: 1.4,
+            drag: 0.958,
+            gravity: 92,
+            glitter: Math.random() < 0.45,
+            trail: [],
+          });
+        }
+      }
+
+      // --- Target Spawning (Arcade Mode) ---
+      function spawnTarget() {
+        const margin = Math.max(46, W * 0.08);
+        const x = margin + Math.random() * (W - margin * 2);
+        const y = H - 52;
+        const roll = Math.random();
+        const isFinale = timeLeft <= 10;
+
+        if (!isFinale && roll < 0.13) {
+          // Golden 2027 Wish Lantern
+          targets.push({
+            kind: 'lantern',
+            x,
+            y,
+            vx: (Math.random() - 0.5) * 28,
+            vy: -(98 + Math.random() * 32),
+            r: 26,
+            wobble: Math.random() * Math.PI * 2,
+            palette: PALETTES[0],
+            alive: true,
+          });
+        } else if (!isFinale && roll < 0.27 && timeLeft < 54) {
+          // Storm Dud (avoid tapping!)
+          targets.push({
+            kind: 'dud',
+            x,
+            y,
+            vx: (Math.random() - 0.5) * 42,
+            vy: -(112 + Math.random() * 44),
+            r: 23,
+            wobble: Math.random() * Math.PI * 2,
+            alive: true,
+          });
+        } else {
+          // Firework Rocket
+          const band = goldenBand();
+          const targetPeakY = band.top + Math.random() * (band.bottom - band.top);
+          const dist = Math.max(180, y - targetPeakY);
+          const grav = 165;
+          // Initial velocity so rocket slows near the golden band!
+          const vy = -Math.sqrt(2 * grav * dist) * (0.94 + Math.random() * 0.14);
+          const pal = isFinale ? PALETTES[0] : PALETTES[Math.floor(Math.random() * PALETTES.length)];
+          const shapes = ['burst', 'burst', 'star', 'heart'];
+          targets.push({
+            kind: 'rocket',
+            x,
+            y,
+            vx: (Math.random() - 0.5) * 58,
+            vy,
+            grav,
+            r: 24,
+            palette: pal,
+            shape: isFinale && Math.random() < 0.25 ? '2027' : shapes[Math.floor(Math.random() * shapes.length)],
+            trail: [],
+            alive: true,
+          });
+        }
+      }
+
+      function updateArcadeHud() {
+        scoreEl.textContent = score.toLocaleString();
+        const mult = combo >= 12 ? 5 : combo >= 8 ? 4 : combo >= 5 ? 3 : combo >= 3 ? 2 : 1;
+        comboEl.textContent = feverTimer > 0 ? `🔥 FEVER ×5` : `×${mult}` + (combo >= 2 ? ` (${combo})` : '');
+        pillCombo.classList.toggle('fever', feverTimer > 0);
+        const sec = Math.max(0, Math.ceil(timeLeft));
+        timerEl.textContent = `${sec}s`;
+        pillTimer.classList.toggle('danger', sec <= 10);
+
+        if (challengeTarget > 0) {
+          pillChallenge.style.display = 'inline-flex';
+          if (score > challengeTarget) {
+            if (!challengeBeaten) {
+              challengeBeaten = true;
+              showFortune(`🏆 You beat the ${challengeTarget.toLocaleString()} challenge!`);
+              explodeFirework(W * 0.5, H * 0.28, PALETTES[0], '2027', 1.15);
+            }
+            pillChallenge.className = 'hud-pill fever';
+            pillChallenge.textContent = '🏆 BEATEN!';
+          } else {
+            pillChallenge.className = 'hud-pill';
+            pillChallenge.textContent = `🎯 ${(challengeTarget - score + 1).toLocaleString()} to win`;
+          }
+        }
+      }
+
+      function startArcade() {
+        ensureAudio();
+        mode = 'arcade';
+        score = 0;
+        combo = 0;
+        maxCombo = 1;
+        perfects = 0;
+        lanternsCaught = 0;
+        timeLeft = 60;
+        feverTimer = 0;
+        spawnTimer = 0.25;
+        challengeBeaten = false;
+        finaleTriggered = false;
+        targets = [];
+        popups = [];
+        wishLanterns = [];
+        startOverlay.classList.add('hidden');
+        resultOverlay.classList.add('hidden');
+        sandboxDock.classList.add('hidden');
+        arcadeHud.classList.remove('hidden');
+        btnModeSwitch.textContent = '✨ Free Sky';
+        updateArcadeHud();
+        // Welcoming burst
+        explodeFirework(W * 0.5, H * 0.3, PALETTES[0], '2027', 0.95);
+        playBurstSound(4, true);
+      }
+
+      function startSandbox() {
+        ensureAudio();
+        mode = 'sandbox';
+        targets = [];
+        startOverlay.classList.add('hidden');
+        resultOverlay.classList.add('hidden');
+        arcadeHud.classList.add('hidden');
+        sandboxDock.classList.remove('hidden');
+        btnModeSwitch.textContent = '🎮 60s Arcade';
+        explodeFirework(W * 0.5, H * 0.32, PALETTES[0], '2027', 1.05);
+        playBurstSound(5, true);
+      }
+
+      function finishArcade() {
+        mode = 'result';
+        arcadeHud.classList.add('hidden');
+        targets = [];
+
+        // Grand Finale 2027 fireworks show!
+        explodeFirework(W * 0.5, H * 0.28, PALETTES[0], '2027', 1.3);
+        playBurstSound(8, true);
+        setTimeout(() => {
+          explodeFirework(W * 0.26, H * 0.34, PALETTES[1], 'star', 1.05);
+          explodeFirework(W * 0.74, H * 0.34, PALETTES[2], 'heart', 1.05);
+          playBurstSound(6, false);
+        }, 380);
+
+        const isNewBest = score > bestScore;
+        if (isNewBest) {
+          bestScore = score;
+          localStorage.setItem(STORAGE_KEY, String(bestScore));
+          bestEl.textContent = bestScore.toLocaleString();
+        }
+
+        let rank = 'Spark Starter 2027';
+        if (score >= 9000) rank = 'Grand Pyromancer 2027 👑';
+        else if (score >= 6000) rank = 'Skyline Legend 2027 🔥';
+        else if (score >= 3500) rank = 'Midnight Maestro 2027 🎆';
+        else if (score >= 1600) rank = 'Lantern Keeper 2027 🏮';
+
+        document.getElementById('res-rank-badge').textContent = rank;
+        document.getElementById('res-score').textContent = score.toLocaleString();
+        document.getElementById('res-combo').textContent = `×${maxCombo}`;
+        document.getElementById('res-perfect').textContent = String(perfects);
+
+        const fortune = lastFortune || FORTUNES[Math.floor(Math.random() * FORTUNES.length)];
+        document.getElementById('res-fortune').textContent = fortune;
+
+        const titleEl = document.getElementById('res-title');
+        const subEl = document.getElementById('res-subtitle');
+        if (challengeTarget > 0 && score > challengeTarget) {
+          titleEl.innerHTML = 'Challenge <span class="serif-accent">Beaten!</span>';
+          subEl.textContent = `You crushed the ${challengeTarget.toLocaleString()} target with ${score.toLocaleString()} pts!`;
+        } else if (isNewBest && score > 0) {
+          titleEl.innerHTML = 'New <span class="serif-accent">Personal Best!</span>';
+          subEl.textContent = `You caught ${lanternsCaught} wish lantern${lanternsCaught === 1 ? '' : 's'} and lit up the 2027 skyline.`;
+        } else {
+          titleEl.innerHTML = 'Happy <span class="serif-accent">2027!</span>';
+          subEl.textContent = `Best on this device: ${bestScore.toLocaleString()} pts · Challenge a friend to beat you!`;
+        }
+
+        const shareUrl = `https://ashutoshgarg.in/2027/?beat=${score}`;
+        const tweetText = `🎆 I scored ${score.toLocaleString()} (×${maxCombo} combo · ${rank}) in Skyline 2027!\nCan you beat my score? 👇\n\nvia @ashutoshgarg32`;
+        document.getElementById('btn-share-x').href =
+          `https://x.com/intent/tweet?text=${encodeURIComponent(tweetText)}&url=${encodeURIComponent(shareUrl)}`;
+
+        setTimeout(() => {
+          resultOverlay.classList.remove('hidden');
+        }, 720);
+      }
+
+      // --- Pointer / Touch Interaction ---
+      function handleTap(px, py) {
+        ensureAudio();
+        if (mode === 'sandbox') {
+          const pal = PALETTES[Math.floor(Math.random() * PALETTES.length)];
+          explodeFirework(px, py, pal, sandboxShape, sandboxShape === '2027' ? 1.1 : 1.0);
+          playBurstSound(3 + Math.floor(Math.random() * 4), sandboxShape === '2027');
+          return;
+        }
+        if (mode !== 'arcade') return;
+
+        // Generous hit radius for snappy mobile tapping
+        let bestIdx = -1;
+        let bestDist = Infinity;
+        for (let i = 0; i < targets.length; i++) {
+          const t = targets[i];
+          if (!t.alive) continue;
+          const hitR = t.kind === 'dud' ? t.r + 14 : t.r + 32;
+          const d = Math.hypot(t.x - px, t.y - py);
+          if (d <= hitR && d < bestDist) {
+            bestDist = d;
+            bestIdx = i;
+          }
+        }
+
+        if (bestIdx === -1) {
+          // Small decorative tap sparkle even on miss
+          spawnRing(px, py, 'rgba(255,255,255,0.28)', 26);
+          return;
+        }
+
+        const t = targets[bestIdx];
+        t.alive = false;
+
+        if (t.kind === 'dud') {
+          combo = 0;
+          feverTimer = 0;
+          score = Math.max(0, score - 100);
+          screenShake = 12;
+          spawnRing(t.x, t.y, '#fb7185', 75);
+          spawnPopup(t.x, t.y, '⛈️ -100 COMBO LOST', '#fb7185', true);
+          playDudSound();
+          updateArcadeHud();
+          return;
+        }
+
+        combo++;
+        if (combo > maxCombo) maxCombo = combo;
+        const mult = feverTimer > 0 ? 5 : combo >= 12 ? 5 : combo >= 8 ? 4 : combo >= 5 ? 3 : combo >= 3 ? 2 : 1;
+
+        if (combo === 12 || (combo > 12 && combo % 15 === 0)) {
+          feverTimer = 6.5;
+          spawnPopup(W * 0.5, H * 0.24, '🔥 2027 FEVER MODE ×5!', '#fde68a', true);
+          explodeFirework(t.x, t.y, PALETTES[0], '2027', 1.15);
+          playBurstSound(8, true);
+        }
+
+        if (t.kind === 'lantern') {
+          lanternsCaught++;
+          const pts = 300;
+          score += pts;
+          timeLeft = Math.min(75, timeLeft + 3);
+          explodeFirework(t.x, t.y, PALETTES[0], 'star', 1.05);
+          spawnPopup(t.x, t.y, `🏮 +${pts} & +3s`, '#fde68a', true);
+          playLanternChime();
+          showFortune(FORTUNES[Math.floor(Math.random() * FORTUNES.length)]);
+          updateArcadeHud();
+          return;
+        }
+
+        // Rocket burst!
+        const band = goldenBand();
+        const inGolden = t.y >= band.top && t.y <= band.bottom;
+        const base = inGolden ? 150 : 75;
+        const pts = base * mult;
+        score += pts;
+        if (inGolden) perfects++;
+
+        const shape = feverTimer > 0 && Math.random() < 0.35 ? '2027' : t.shape;
+        explodeFirework(t.x, t.y, t.palette, shape, inGolden ? 1.15 : 0.85);
+        playBurstSound(combo, inGolden && mult >= 4);
+        spawnPopup(
+          t.x,
+          t.y - 8,
+          inGolden ? `PERFECT! +${pts}` : `+${pts}`,
+          inGolden ? '#fde68a' : '#e2e8f0',
+          inGolden
+        );
+        updateArcadeHud();
+      }
+
+      let isPointerDown = false;
+      let lastSwipeBurst = 0;
+
+      canvas.addEventListener('pointerdown', (e) => {
+        isPointerDown = true;
+        handleTap(e.clientX, e.clientY);
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (!isPointerDown) return;
+        const now = performance.now();
+        if (mode === 'arcade') {
+          // Allow swiping across multiple rockets cleanly
+          for (let i = 0; i < targets.length; i++) {
+            const t = targets[i];
+            if (!t.alive || t.kind === 'dud') continue;
+            if (Math.hypot(t.x - e.clientX, t.y - e.clientY) <= t.r + 20) {
+              handleTap(e.clientX, e.clientY);
+              break;
+            }
+          }
+        } else if (mode === 'sandbox' && now - lastSwipeBurst > 160) {
+          lastSwipeBurst = now;
+          handleTap(e.clientX, e.clientY);
+        }
+      });
+
+      window.addEventListener('pointerup', () => { isPointerDown = false; });
+      window.addEventListener('pointercancel', () => { isPointerDown = false; });
+
+      // Spacebar launches a burst or detonates best golden-zone rocket on desktop
+      window.addEventListener('keydown', (e) => {
+        if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+        if (e.code === 'Space') {
+          e.preventDefault();
+          if (mode === 'arcade') {
+            const band = goldenBand();
+            const best = targets.find((t) => t.alive && t.kind !== 'dud' && t.y >= band.top && t.y <= band.bottom)
+              || targets.find((t) => t.alive && t.kind !== 'dud');
+            if (best) handleTap(best.x, best.y);
+          } else if (mode === 'sandbox') {
+            handleTap(W * (0.2 + Math.random() * 0.6), H * (0.18 + Math.random() * 0.36));
+          }
+        }
+      });
+
+      // UI Button Bindings
+      document.getElementById('btn-start-arcade').addEventListener('click', startArcade);
+      document.getElementById('btn-play-again').addEventListener('click', startArcade);
+      document.getElementById('btn-start-sandbox').addEventListener('click', startSandbox);
+      document.getElementById('btn-res-sandbox').addEventListener('click', startSandbox);
+      document.getElementById('btn-back-arcade').addEventListener('click', startArcade);
+
+      btnModeSwitch.addEventListener('click', () => {
+        if (mode === 'sandbox') startArcade();
+        else startSandbox();
+      });
+
+      btnSound.addEventListener('click', () => {
+        soundOn = !soundOn;
+        btnSound.textContent = soundOn ? '🔊' : '🔇';
+        if (soundOn) ensureAudio();
+      });
+
+      document.querySelectorAll('#shape-buttons .chip-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#shape-buttons .chip-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          sandboxShape = btn.dataset.shape || 'burst';
+        });
+      });
+
+      document.getElementById('wish-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inp = document.getElementById('wish-input');
+        const txt = (inp.value || '').trim();
+        if (!txt) return;
+        inp.value = '';
+        ensureAudio();
+        playLanternChime();
+        wishLanterns.push({
+          x: W * (0.22 + Math.random() * 0.56),
+          y: H - 80,
+          vy: -(34 + Math.random() * 14),
+          wobble: Math.random() * Math.PI * 2,
+          text: txt,
+          alpha: 1,
+        });
+        showFortune(`Wish released into the 2027 sky: "${txt}"`);
+      });
+
+      document.getElementById('btn-copy-share').addEventListener('click', async () => {
+        const rank = document.getElementById('res-rank-badge').textContent;
+        const url = `https://ashutoshgarg.in/2027/?beat=${score}`;
+        const msg = `🎆 I scored ${score.toLocaleString()} (🔥 ×${maxCombo} combo · ${rank}) in Skyline 2027! Can you beat me?\n${url}`;
+        const btn = document.getElementById('btn-copy-share');
+        try {
+          await navigator.clipboard.writeText(msg);
+          btn.textContent = '✓ Copied!';
+          setTimeout(() => (btn.textContent = '📋 Challenge Friend'), 2000);
+        } catch (_) {
+          window.prompt('Copy your challenge link:', msg);
+        }
+      });
+
+      // --- Render & Physics Loop ---
+      let lastTs = performance.now();
+
+      function drawSkyAndSkyline(nowSec) {
+        // Midnight gradient sky
+        const grad = ctx.createLinearGradient(0, 0, 0, H);
+        grad.addColorStop(0, '#030612');
+        grad.addColorStop(0.55, feverTimer > 0 ? '#1b132b' : '#0a122a');
+        grad.addColorStop(0.88, feverTimer > 0 ? '#2b1824' : '#131b38');
+        grad.addColorStop(1, '#070b18');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Ambient sky illumination flash from fireworks
+        if (skyFlash > 0.004) {
+          ctx.save();
+          ctx.globalAlpha = skyFlash;
+          const rg = ctx.createRadialGradient(W * 0.5, H * 0.3, 20, W * 0.5, H * 0.3, Math.max(W, H) * 0.75);
+          rg.addColorStop(0, skyFlashColor);
+          rg.addColorStop(1, 'transparent');
+          ctx.fillStyle = rg;
+          ctx.fillRect(0, 0, W, H);
+          ctx.restore();
+        }
+
+        // Twinkling stars
+        for (const s of stars) {
+          const a = 0.25 + 0.65 * (0.5 + 0.5 * Math.sin(nowSec * s.speed + s.phase));
+          ctx.fillStyle = `rgba(248, 250, 252, ${a.toFixed(2)})`;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Soft glowing moon (top-right)
+        const mx = W - Math.min(115, W * 0.14);
+        const my = Math.min(120, H * 0.16);
+        const mg = ctx.createRadialGradient(mx, my, 8, mx, my, 70);
+        mg.addColorStop(0, 'rgba(254, 243, 199, 0.32)');
+        mg.addColorStop(1, 'rgba(254, 243, 199, 0)');
+        ctx.fillStyle = mg;
+        ctx.beginPath();
+        ctx.arc(mx, my, 70, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#fef3c7';
+        ctx.beginPath();
+        ctx.arc(mx, my, 18, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#060c1f';
+        ctx.beginPath();
+        ctx.arc(mx + 7, my - 4, 15, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Shooting stars
+        for (let i = shootingStars.length - 1; i >= 0; i--) {
+          const ss = shootingStars[i];
+          ctx.save();
+          ctx.strokeStyle = `rgba(226, 232, 240, ${ss.life.toFixed(2)})`;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(ss.x, ss.y);
+          ctx.lineTo(ss.x - ss.vx * 0.08, ss.y - ss.vy * 0.08);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Golden Burst Zone (only during Arcade mode)
+        if (mode === 'arcade') {
+          const band = goldenBand();
+          const pulse = 0.06 + 0.03 * Math.sin(nowSec * 3.5);
+          const bg = ctx.createLinearGradient(0, band.top, 0, band.bottom);
+          bg.addColorStop(0, 'rgba(251, 191, 36, 0)');
+          bg.addColorStop(0.5, `rgba(251, 191, 36, ${(feverTimer > 0 ? pulse * 2.2 : pulse).toFixed(3)})`);
+          bg.addColorStop(1, 'rgba(251, 191, 36, 0)');
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, band.top, W, band.bottom - band.top);
+
+          ctx.save();
+          ctx.setLineDash([6, 8]);
+          ctx.strokeStyle = feverTimer > 0 ? 'rgba(251, 191, 36, 0.5)' : 'rgba(251, 191, 36, 0.22)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(0, band.top);
+          ctx.lineTo(W, band.top);
+          ctx.moveTo(0, band.bottom);
+          ctx.lineTo(W, band.bottom);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.font = '600 10.5px "JetBrains Mono", monospace';
+          ctx.fillStyle = 'rgba(253, 230, 138, 0.55)';
+          ctx.textAlign = 'right';
+          ctx.fillText('★ GOLDEN ZONE ×2', W - 14, band.top + 15);
+          ctx.restore();
+        }
+
+        // Skyline buildings
+        const horizon = H - 64;
+        for (const b of buildings) {
+          ctx.fillStyle = '#070b18';
+          ctx.fillRect(b.x, b.y, b.w, b.h + 4);
+          if (b.isPagoda) {
+            ctx.beginPath();
+            ctx.moveTo(b.x - 6, b.y + 4);
+            ctx.lineTo(b.x + b.w / 2, b.y - 14);
+            ctx.lineTo(b.x + b.w + 6, b.y + 4);
+            ctx.closePath();
+            ctx.fill();
+          }
+          for (const w of b.windows) {
+            const flicker = 0.45 + 0.35 * Math.sin(nowSec * 1.1 + w.twinkle);
+            ctx.fillStyle = w.warm
+              ? `rgba(251, 191, 36, ${(flicker * 0.42).toFixed(2)})`
+              : `rgba(148, 163, 184, ${(flicker * 0.25).toFixed(2)})`;
+            ctx.fillRect(b.x + w.rx, b.y + w.ry, 4, 6);
+          }
+        }
+
+        // Calm waterfront river reflection
+        const waterGrad = ctx.createLinearGradient(0, horizon, 0, H);
+        waterGrad.addColorStop(0, '#070c1b');
+        waterGrad.addColorStop(1, '#02040a');
+        ctx.fillStyle = waterGrad;
+        ctx.fillRect(0, horizon, W, H - horizon);
+
+        ctx.strokeStyle = 'rgba(251, 191, 36, 0.14)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(0, horizon);
+        ctx.lineTo(W, horizon);
+        ctx.stroke();
+      }
+
+      function drawTargets(nowSec) {
+        const band = goldenBand();
+        for (const t of targets) {
+          if (!t.alive) continue;
+
+          if (t.kind === 'rocket') {
+            // Luminous tail
+            if (t.trail.length > 1) {
+              ctx.save();
+              for (let i = 1; i < t.trail.length; i++) {
+                const p0 = t.trail[i - 1], p1 = t.trail[i];
+                const alpha = (i / t.trail.length) * 0.7;
+                ctx.strokeStyle = t.palette[0];
+                ctx.globalAlpha = alpha;
+                ctx.lineWidth = (i / t.trail.length) * 3.5;
+                ctx.beginPath();
+                ctx.moveTo(p0.x, p0.y);
+                ctx.lineTo(p1.x, p1.y);
+                ctx.stroke();
+              }
+              ctx.restore();
+            }
+
+            const inGolden = t.y >= band.top && t.y <= band.bottom;
+            // Halo ring
+            ctx.save();
+            const glow = ctx.createRadialGradient(t.x, t.y, 2, t.x, t.y, inGolden ? 32 : 22);
+            glow.addColorStop(0, t.palette[1]);
+            glow.addColorStop(0.45, t.palette[0]);
+            glow.addColorStop(1, 'transparent');
+            ctx.fillStyle = glow;
+            ctx.beginPath();
+            ctx.arc(t.x, t.y, inGolden ? 32 : 22, 0, Math.PI * 2);
+            ctx.fill();
+
+            if (inGolden) {
+              ctx.strokeStyle = 'rgba(253, 230, 138, 0.9)';
+              ctx.lineWidth = 2;
+              ctx.beginPath();
+              ctx.arc(t.x, t.y, 17 + 3 * Math.sin(nowSec * 14), 0, Math.PI * 2);
+              ctx.stroke();
+            }
+
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(t.x, t.y, 5.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          } else if (t.kind === 'lantern') {
+            ctx.save();
+            const gx = t.x, gy = t.y;
+            const lg = ctx.createRadialGradient(gx, gy, 4, gx, gy, 38);
+            lg.addColorStop(0, 'rgba(254, 240, 138, 0.85)');
+            lg.addColorStop(0.55, 'rgba(245, 158, 11, 0.35)');
+            lg.addColorStop(1, 'transparent');
+            ctx.fillStyle = lg;
+            ctx.beginPath();
+            ctx.arc(gx, gy, 38, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Paper lantern body
+            ctx.fillStyle = '#f59e0b';
+            ctx.strokeStyle = '#fef3c7';
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.roundRect(gx - 14, gy - 18, 28, 34, 9);
+            ctx.fill();
+            ctx.stroke();
+
+            // Inner flame
+            ctx.fillStyle = '#fffbeb';
+            ctx.beginPath();
+            ctx.arc(gx, gy + 4, 6, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.font = '700 9px "JetBrains Mono", monospace';
+            ctx.fillStyle = '#451a03';
+            ctx.textAlign = 'center';
+            ctx.fillText('2027', gx, gy - 3);
+            ctx.restore();
+          } else if (t.kind === 'dud') {
+            ctx.save();
+            const pulse = 1 + 0.08 * Math.sin(nowSec * 12);
+            ctx.fillStyle = 'rgba(244, 63, 94, 0.16)';
+            ctx.beginPath();
+            ctx.arc(t.x, t.y, 26 * pulse, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#1e293b';
+            ctx.strokeStyle = '#fb7185';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(t.x, t.y, 17, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.font = '700 14px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = '#fda4af';
+            ctx.fillText('⛈', t.x, t.y + 1);
+            ctx.restore();
+          }
+        }
+      }
+
+      function drawWishLanterns() {
+        for (const wl of wishLanterns) {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, Math.min(1, wl.alpha));
+          const lg = ctx.createRadialGradient(wl.x, wl.y, 4, wl.x, wl.y, 40);
+          lg.addColorStop(0, 'rgba(254, 243, 199, 0.78)');
+          lg.addColorStop(0.5, 'rgba(245, 158, 11, 0.25)');
+          lg.addColorStop(1, 'transparent');
+          ctx.fillStyle = lg;
+          ctx.beginPath();
+          ctx.arc(wl.x, wl.y, 40, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#f59e0b';
+          ctx.strokeStyle = '#fef3c7';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.roundRect(wl.x - 13, wl.y - 16, 26, 30, 8);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.font = '600 12.5px "Plus Jakarta Sans", sans-serif';
+          ctx.fillStyle = '#fef3c7';
+          ctx.textAlign = 'center';
+          ctx.fillText(wl.text, wl.x, wl.y + 29);
+          ctx.restore();
+        }
+      }
+
+      function loop(ts) {
+        const dt = Math.min(0.05, (ts - lastTs) / 1000);
+        lastTs = ts;
+        const nowSec = ts / 1000;
+
+        // Ambient menu/result fireworks
+        ambientTimer -= dt;
+        if ((mode === 'menu' || mode === 'result') && ambientTimer <= 0) {
+          ambientTimer = 1.2 + Math.random() * 1.4;
+          const shapes = ['burst', 'burst', 'star', 'heart', '2027'];
+          explodeFirework(
+            W * (0.16 + Math.random() * 0.68),
+            H * (0.16 + Math.random() * 0.36),
+            PALETTES[Math.floor(Math.random() * PALETTES.length)],
+            shapes[Math.floor(Math.random() * shapes.length)],
+            0.82
+          );
+        }
+
+        // Occasional shooting star
+        if (Math.random() < dt * 0.22) {
+          shootingStars.push({
+            x: Math.random() * W * 0.8 + W * 0.1,
+            y: Math.random() * H * 0.32,
+            vx: 380 + Math.random() * 220,
+            vy: 120 + Math.random() * 90,
+            life: 0.9,
+          });
+        }
+        for (let i = shootingStars.length - 1; i >= 0; i--) {
+          const ss = shootingStars[i];
+          ss.x += ss.vx * dt;
+          ss.y += ss.vy * dt;
+          ss.life -= dt * 1.4;
+          if (ss.life <= 0) shootingStars.splice(i, 1);
+        }
+
+        // Arcade timer & spawning
+        if (mode === 'arcade') {
+          timeLeft -= dt;
+          if (feverTimer > 0) feverTimer = Math.max(0, feverTimer - dt);
+
+          if (timeLeft <= 10 && !finaleTriggered) {
+            finaleTriggered = true;
+            spawnPopup(W * 0.5, H * 0.25, '🥂 FINAL 10s GRAND FINALE!', '#fde68a', true);
+          }
+
+          spawnTimer -= dt;
+          if (spawnTimer <= 0 && timeLeft > 0.6) {
+            const pace = timeLeft <= 10 ? 0.32 : feverTimer > 0 ? 0.44 : Math.max(0.46, 0.82 - (60 - timeLeft) * 0.005);
+            spawnTimer = pace;
+            spawnTarget();
+            if (timeLeft <= 10 && Math.random() < 0.55) spawnTarget();
+          }
+
+          updateArcadeHud();
+          if (timeLeft <= 0) {
+            finishArcade();
+          }
+        }
+
+        // Update targets
+        for (let i = targets.length - 1; i >= 0; i--) {
+          const t = targets[i];
+          if (!t.alive) {
+            targets.splice(i, 1);
+            continue;
+          }
+          if (t.kind === 'rocket') {
+            t.trail.push({ x: t.x, y: t.y });
+            if (t.trail.length > 11) t.trail.shift();
+            t.x += t.vx * dt;
+            t.y += t.vy * dt;
+            t.vy += t.grav * dt;
+            if (t.vy > 90 || t.y > H + 30 || t.x < -40 || t.x > W + 40) {
+              // Missed rocket fizzles & gently resets streak
+              if (combo > 0 && t.y < H) combo = 0;
+              targets.splice(i, 1);
+            }
+          } else {
+            t.wobble += dt * 2.2;
+            t.x += (t.vx + Math.sin(t.wobble) * 18) * dt;
+            t.y += t.vy * dt;
+            if (t.y < -50) targets.splice(i, 1);
+          }
+        }
+
+        // Update sandbox wish lanterns
+        for (let i = wishLanterns.length - 1; i >= 0; i--) {
+          const wl = wishLanterns[i];
+          wl.wobble += dt * 1.4;
+          wl.x += Math.sin(wl.wobble) * 14 * dt;
+          wl.y += wl.vy * dt;
+          if (wl.y < H * 0.16) wl.alpha -= dt * 0.4;
+          if (wl.alpha <= 0 || wl.y < -40) wishLanterns.splice(i, 1);
+        }
+
+        // Update particles
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.trail.push({ x: p.x, y: p.y });
+          if (p.trail.length > 5) p.trail.shift();
+          const dragPow = Math.pow(p.drag, dt * 60);
+          p.vx *= dragPow;
+          p.vy = p.vy * dragPow + p.gravity * dt;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.life -= dt;
+          if (p.life <= 0) particles.splice(i, 1);
+        }
+
+        // Update shockwave rings
+        for (let i = rings.length - 1; i >= 0; i--) {
+          const r = rings[i];
+          r.r += (r.maxR - r.r) * Math.min(1, dt * 8);
+          r.alpha -= dt * 2.1;
+          if (r.alpha <= 0) rings.splice(i, 1);
+        }
+
+        // Update popups
+        for (let i = popups.length - 1; i >= 0; i--) {
+          const pop = popups[i];
+          pop.y += pop.vy * dt;
+          pop.life -= dt * 1.15;
+          if (pop.life <= 0) popups.splice(i, 1);
+        }
+
+        // Decay flash & shake
+        skyFlash *= Math.pow(0.88, dt * 60);
+        screenShake *= Math.pow(0.82, dt * 60);
+
+        // --- Draw Scene ---
+        ctx.save();
+        if (screenShake > 0.4) {
+          ctx.translate((Math.random() - 0.5) * screenShake, (Math.random() - 0.5) * screenShake);
+        }
+
+        drawSkyAndSkyline(nowSec);
+        drawWishLanterns();
+        drawTargets(nowSec);
+
+        // Additive glow for fireworks & rings
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+
+        for (const r of rings) {
+          ctx.strokeStyle = r.color;
+          ctx.globalAlpha = Math.max(0, r.alpha * 0.7);
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(r.x, r.y, r.r, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        for (const p of particles) {
+          const alpha = Math.max(0, Math.min(1, p.life / (p.maxLife * 0.65)));
+          const sparkle = p.glitter && Math.random() < 0.25 ? 0.35 : 1;
+          ctx.globalAlpha = alpha * sparkle;
+          ctx.fillStyle = p.color;
+          ctx.strokeStyle = p.color;
+
+          if (p.trail.length > 1) {
+            ctx.lineWidth = Math.max(1, p.r * 0.85);
+            ctx.beginPath();
+            ctx.moveTo(p.trail[0].x, p.trail[0].y);
+            ctx.lineTo(p.x, p.y);
+            ctx.stroke();
+          }
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+
+        // Floating score popups
+        for (const pop of popups) {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, Math.min(1, pop.life));
+          ctx.font = pop.big
+            ? '800 18px "Plus Jakarta Sans", sans-serif'
+            : '700 14px "JetBrains Mono", monospace';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = pop.color;
+          ctx.shadowColor = 'rgba(0,0,0,0.75)';
+          ctx.shadowBlur = 8;
+          ctx.fillText(pop.text, pop.x, pop.y);
+          ctx.restore();
+        }
+
+        ctx.restore();
+        requestAnimationFrame(loop);
+      }
+
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>

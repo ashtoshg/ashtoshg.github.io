@@ -457,6 +457,14 @@
       align-items: center;
     }
 
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
     .status-pill {
       display: inline-flex;
       align-items: center;
@@ -468,7 +476,33 @@
       color: var(--text-secondary);
       background: var(--surface);
       border: 1px solid var(--border);
-      margin-bottom: 20px;
+    }
+
+    .ny-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #fde68a;
+      background: rgba(251, 191, 36, 0.10);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    [data-theme="light"] .ny-pill {
+      color: #92400e;
+      background: rgba(245, 158, 11, 0.10);
+      border-color: rgba(217, 119, 6, 0.35);
+    }
+
+    .ny-pill:hover {
+      transform: translateY(-1px);
+      background: rgba(251, 191, 36, 0.18);
+      border-color: rgba(251, 191, 36, 0.65);
     }
 
     .pulse-dot {
@@ -1145,6 +1179,7 @@
       <a href="#research">Research</a>
       <a href="#about">About</a>
       <a href="#mentorship">Mentorship</a>
+      <a href="/2027/" style="grid-column:span 2;color:#fde68a;border-color:rgba(251,191,36,0.35);">🎆 Play Skyline 2027 Game →</a>
     </div>
   </header>
 
@@ -1153,9 +1188,14 @@
     <section class="hero">
       <div class="hero-grid">
         <div>
-          <div class="status-pill">
-            <span class="pulse-dot" aria-hidden="true"></span>
-            <span>Bengaluru, India · Software Engineer @ Google Cloud</span>
+          <div class="hero-pills">
+            <div class="status-pill" style="margin-bottom:0;">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span>Bengaluru, India · Software Engineer @ Google Cloud</span>
+            </div>
+            <a class="ny-pill" href="/2027/">
+              <span>🎆 Happy 2027 · Play Skyline 2027 →</span>
+            </a>
           </div>
 
           <h1 class="hero-title">

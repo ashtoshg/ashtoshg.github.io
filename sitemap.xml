@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://ashutoshgarg.in/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -11,5 +11,11 @@
       <image:title>Ashutosh Garg — Software Engineer at Google Cloud</image:title>
       <image:caption>Ashutosh Garg, Software Engineer at Google Cloud and IIT Bhilai Computer Science alumnus</image:caption>
     </image:image>
+  </url>
+  <url>
+    <loc>https://ashutoshgarg.in/2027/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>
